@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Остряк для LinkedIn</title>
-<meta name="claude:search" content="A helper that reads a LinkedIn post you paste or upload as a screenshot and writes witty, lively, down-to-earth comment replies on its topic in English, Russian or Hebrew. You pick the language, how spicy the humour is and the length, then copy the reply you like. Deep green and lime interface, like a comment-writing assistant or reply generator.">
+<meta name="claude:search" content="A helper that reads a LinkedIn post you paste or upload as a screenshot and understands its topic and writes intelligent, witty, lively comment replies that add insight in English, Russian or Hebrew. You pick the language, how spicy the humour is and the length, then copy the reply you like. Deep green and lime interface, like a comment-writing assistant or reply generator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ textarea:focus,button:focus-visible,select:focus-visible{outline:3px solid var(-
 .drop.on{border-color:var(--coral)}
 .drop img{max-height:64px;border-radius:6px}
 .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
-.topic{background:var(--lime);color:#14201d;border-radius:10px;padding:10px 14px;font-size:15px;margin-bottom:14px}
+.topic{background:var(--lime);color:#14201d;border-radius:10px;padding:10px 14px;font-size:15px;margin-bottom:14px;display:grid;gap:4px}
 .reply{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--card)}
 .reply .k{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
 .reply p{margin:0 0 10px;font-size:17px;white-space:pre-wrap}
@@ -52,7 +52,7 @@ footer{font-size:13px;color:var(--muted);padding-bottom:30px}
 <body>
 <header><div class="wrap">
 <h1>Остряк для LinkedIn</h1>
-<p>Вставь пост — получи живой, смешной и по делу комментарий. По-русски, in English или בעברית, без канцелярита и «Great insights!».</p>
+<p>Вставь пост — получи умный, живой и остроумный комментарий, который показывает, что ты понял суть. По-русски, in English или בעברית, без канцелярита и «Great insights!».</p>
 </div></header>
 
 <main><div class="wrap grid">
@@ -87,7 +87,7 @@ Grateful for this journey. #DigitalTransformation #Leadership</textarea>
 
 <section class="panel" aria-labelledby="out-h">
   <h2 id="out-h">Варианты комментария</h2>
-  <div id="out"><div class="empty">Здесь появятся три варианта: добрый, ироничный и «по делу, но с шуткой».</div></div>
+  <div id="out"><div class="empty">Здесь появятся три варианта: умная мысль с юмором, тонкая ирония и острый вопрос автору.</div></div>
 </section>
 </div>
 <div class="wrap"><footer>Ответы пишет Claude. Перечитай перед публикацией — юмор дело тонкое.</footer></div>
@@ -137,27 +137,38 @@ const HEAT={soft:"gentle, warm, light humour — safe for any boss to read",mid:
 const LEN={short:"1–2 sentences each",mid:"2–4 sentences each"};
 
 function prompt(text){
-return `You write comments for LinkedIn posts. Read the post below (and the screenshot if attached), figure out what it is really about, and write 3 different comment replies ON ITS TOPIC.
+return `You are an intelligent, well-read professional who writes standout LinkedIn comments: smart, meaningful AND funny. Your comments get likes because they show you truly understood the post and added something to it.
 
-Voice: a real, witty human in the comments — lively, down-to-earth, folksy (по-простому / עממי), with humour that comes from the post's actual content (a specific detail, situation or relatable pain), not generic jokes.
-Language: write every reply in ${LANG[st.lang]}.
+STEP 1 — understand (do this silently before writing):
+- What is the post's core message, and what is the author really trying to say or achieve?
+- What is the field/context (tech, HR, management, law, startups, career, personal story…)? Use the real knowledge of that field.
+- What is the non-obvious nuance, tension, irony or blind spot in it — the thing a thoughtful expert would notice?
+
+STEP 2 — write 3 different comments ON THIS TOPIC.
+Every comment must:
+- prove you understood the post: refer to a concrete point, detail or argument from it;
+- add value: an insight, a perspective from experience, a relevant fact, a sharp question or a useful nuance — something the author and readers would find worth reading;
+- be witty with INTELLIGENT humour: clever observation, understatement, wordplay, a precise analogy, well-aimed irony — never slapstick, never cheap or random jokes;
+- sound like a real, lively person, natural and down-to-earth (по-человечески / בגובה העיניים), not corporate and not academic.
+
+Language: write every comment and the summary in ${LANG[st.lang]}.
 Humour level: ${HEAT[st.heat]}.
 Length: ${LEN[st.len]}.
 
 Rules:
-- No "Great post!", "Thanks for sharing", "Insightful", "Congrats on this journey" clichés, no corporate buzzwords unless you're making fun of them.
-- No hashtags. At most one emoji per reply, and only if it adds something.
-- Laugh WITH the author, not at them. If the post is about something sad (layoffs, illness, loss), be warm and supportive with only the gentlest light touch.
-- Each reply must still make sense as a reaction to this post — add a point, a relatable experience or a question so it starts a conversation.
-- Sound natural in that language: idioms and slang native speakers actually use, not a translation.
+- No clichés: no "Great post!", "Thanks for sharing", "So insightful", "Congrats on the journey"; no empty buzzwords unless you are smartly making fun of them.
+- No hashtags. At most one emoji per comment, only if it adds something.
+- Respect the author: laugh with them, not at them. If you disagree, do it smartly and politely. On sad topics (layoffs, illness, loss) be warm and supportive, with only the gentlest touch of lightness.
+- Do not invent facts, numbers or quotes. If unsure, use experience and reasoning, not fake statistics.
+- Use idioms native speakers actually use, not translations.
 
-The 3 replies, in this order:
-1. "kind" — warm, friendly joke
-2. "irony" — ironic or self-ironic
-3. "smart" — a real point on the topic, wrapped in humour
+The 3 comments, in this order:
+1. "insight" — a strong, meaningful point that develops the post's idea, with a light witty touch
+2. "irony" — a clever, ironic or self-ironic take that still says something true about the topic
+3. "question" — a sharp, thought-provoking question or friendly challenge, with humour, that invites the author into a discussion
 
 Return ONLY JSON, no other text:
-{"topic":"one short line on what the post is about, in the reply language","replies":[{"style":"kind","text":"..."},{"style":"irony","text":"..."},{"style":"smart","text":"..."}]}
+{"topic":"what the post is about, one short line","key":"the key non-obvious idea or nuance you noticed, one short line","replies":[{"style":"insight","text":"..."},{"style":"irony","text":"..."},{"style":"question","text":"..."}]}
 
 POST:
 """
@@ -165,14 +176,14 @@ ${text||"(see screenshot)"}
 """`;
 }
 
-const NAMES={kind:"Добрая шутка",irony:"Ирония",smart:"По делу + юмор"};
+const NAMES={insight:"Умная мысль + юмор",irony:"Тонкая ирония",question:"Острый вопрос"};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const isRtl=s=>/[֐-׿]/.test(s);
 let last=[];
 
 function render(d){
   last=(d.replies||[]).filter(r=>r&&r.text);
-  const top=d.topic?`<div class="topic" dir="auto"><b>О чём пост:</b> ${esc(d.topic)}</div>`:'';
+  const top=(d.topic||d.key)?`<div class="topic">${d.topic?`<div dir="auto"><b>О чём пост:</b> ${esc(d.topic)}</div>`:''}${d.key?`<div dir="auto"><b>Главный нюанс:</b> ${esc(d.key)}</div>`:''}</div>`:'';
   out.innerHTML=top+last.map((r,i)=>`<div class="reply" dir="${isRtl(r.text)?'rtl':'ltr'}">
     <div class="k" dir="ltr">${esc(NAMES[r.style]||r.style||'Вариант')}</div>
     <p>${esc(r.text)}</p>
@@ -189,10 +200,10 @@ go.addEventListener('click',async()=>{
   if(busy||!sample)return;
   const text=$('post').value.trim();
   if(!text&&!img){status.textContent="Сначала вставь текст поста.";return}
-  busy=true;go.disabled=true;status.textContent="Читаю пост и придумываю шутки…";
-  out.innerHTML='<div class="empty">Секунду, разминаю чувство юмора…</div>';
+  busy=true;go.disabled=true;status.textContent="Анализирую пост и пишу комментарии…";
+  out.innerHTML='<div class="empty">Вникаю в тему, ищу главный нюанс…</div>';
   try{
-    const o={modelTier:"default",cache:false};
+    const o={modelTier:"complex",cache:false};
     if(img&&canImg)o.images=[img];
     const d=await sample.json(prompt(text),o);
     render(d||{});status.textContent="Готово. Не понравилось — жми ещё раз, будут новые.";
