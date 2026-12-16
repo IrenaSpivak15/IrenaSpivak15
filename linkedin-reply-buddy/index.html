@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Остряк для LinkedIn</title>
+<meta name="claude:search" content="A helper that reads a LinkedIn post you paste or upload as a screenshot and writes witty, lively, down-to-earth comment replies on its topic in English, Russian or Hebrew. You pick the language, how spicy the humour is and the length, then copy the reply you like. Deep green and lime interface, like a comment-writing assistant or reply generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1614);--ink:light-dark(#14201d,#e8efe9);--muted:light-dark(#55645f,#9fb0aa);--line:light-dark(#d9e2de,#24332f);--card:light-dark(#f4f8f5,#15211e);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--field:light-dark(#fff,#0f1b18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{background:var(--green);color:var(--lime);padding:28px 0 120px}
+header h1{font-size:clamp(32px,5vw,52px);color:#fff}
+header p{margin:10px 0 0;max-width:62ch;color:var(--lime);font-size:17px}
+main{margin-top:-92px;padding-bottom:56px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 10px 30px rgb(0 40 30/.12)}
+label,.lbl{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+textarea{width:100%;min-height:220px;resize:vertical;font:16px/1.5 Inter,Rubik,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea:focus,button:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,Rubik,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.go{min-height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--coral);color:#1b0b07;font:700 16px Inter,sans-serif;cursor:pointer}
+.go:disabled{opacity:.55;cursor:progress}
+.ghost{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.drop{margin-top:10px;border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.drop.on{border-color:var(--coral)}
+.drop img{max-height:64px;border-radius:6px}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.topic{background:var(--lime);color:#14201d;border-radius:10px;padding:10px 14px;font-size:15px;margin-bottom:14px}
+.reply{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--card)}
+.reply .k{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.reply p{margin:0 0 10px;font-size:17px;white-space:pre-wrap}
+.reply[dir=rtl] p{font-family:Rubik,Inter,sans-serif}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.empty{color:var(--muted);padding:30px 4px;text-align:center}
+.err{color:var(--coral);font-weight:600}
+.status{font-size:14px;color:var(--muted);min-height:1.5em;margin-top:10px}
+h2{font-size:24px;margin-bottom:14px}
+footer{font-size:13px;color:var(--muted);padding-bottom:30px}
+@media(prefers-reduced-motion:no-preference){.reply{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Остряк для LinkedIn</h1>
+<p>Вставь пост — получи живой, смешной и по делу комментарий. По-русски, in English или בעברית, без канцелярита и «Great insights!».</p>
+</div></header>
+
+<main><div class="wrap grid">
+<section class="panel" aria-labelledby="in-h">
+  <label id="in-h" for="post">Текст поста</label>
+  <textarea id="post" placeholder="Скопируй сюда текст поста из LinkedIn…">Excited to share that after 6 months of hard work, our team finally migrated from Excel to a real database! 🎉
+Lessons learned:
+1. Nobody knows who created "final_v7_REAL_final.xlsx"
+2. Change is hard, but VLOOKUP was harder
+3. Always have a backup of the backup
+Grateful for this journey. #DigitalTransformation #Leadership</textarea>
+  <p class="hint">Пример поста для пробы — замени своим.</p>
+  <div class="drop" id="drop" hidden>
+    <span id="dropTxt">Или перетащи сюда скриншот поста</span>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" aria-label="Скриншот поста">
+    <img id="thumb" alt="" hidden>
+    <button class="ghost" id="clearImg" type="button" hidden>Убрать</button>
+  </div>
+
+  <div class="row"><span class="lbl" style="width:100%">Язык ответа</span>
+    <div class="seg" id="lang" role="group" aria-label="Язык ответа"></div></div>
+  <div class="row"><span class="lbl" style="width:100%">Градус юмора</span>
+    <div class="seg" id="heat" role="group" aria-label="Градус юмора"></div></div>
+  <div class="row"><span class="lbl" style="width:100%">Длина</span>
+    <div class="seg" id="len" role="group" aria-label="Длина"></div></div>
+
+  <div class="row" style="margin-top:20px">
+    <button class="go" id="go" type="button">Придумать ответы</button>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+</section>
+
+<section class="panel" aria-labelledby="out-h">
+  <h2 id="out-h">Варианты комментария</h2>
+  <div id="out"><div class="empty">Здесь появятся три варианта: добрый, ироничный и «по делу, но с шуткой».</div></div>
+</section>
+</div>
+<div class="wrap"><footer>Ответы пишет Claude. Перечитай перед публикацией — юмор дело тонкое.</footer></div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const opts={
+  lang:[["auto","Как в посте"],["ru","Русский"],["en","English"],["he","עברית"]],
+  heat:[["soft","Мягко"],["mid","Бодро"],["hot","Огонь"]],
+  len:[["short","Коротко"],["mid","Средне"]]
+};
+let st={lang:"auto",heat:"mid",len:"short"};
+try{Object.assign(st,JSON.parse(localStorage.getItem("lrb")||"{}"))}catch(e){}
+for(const k in opts){
+  const g=$(k);
+  g.innerHTML=opts[k].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${st[k]===v}">${t}</button>`).join('');
+  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;
+    for(const x of g.children)x.setAttribute('aria-pressed',x===b);
+    try{localStorage.setItem("lrb",JSON.stringify(st))}catch(e){}});
+}
+
+let sample=null,img=null,canImg=false,busy=false;
+const status=$('status'),out=$('out'),go=$('go');
+claude.use("sample").then(async s=>{
+  sample=s;
+  if(!s){status.textContent="Генерация недоступна в этом просмотре.";go.disabled=true;return}
+  try{canImg=!!(await s.limits()).images}catch(e){}
+  if(canImg)$('drop').hidden=false;
+});
+
+function setImg(f){
+  if(!f||!/^image\//.test(f.type))return;
+  img=f;const t=$('thumb');t.src=URL.createObjectURL(f);t.hidden=false;$('clearImg').hidden=false;
+  $('dropTxt').textContent="Скриншот добавлен";
+}
+$('file').addEventListener('change',e=>setImg(e.target.files[0]));
+$('clearImg').addEventListener('click',()=>{img=null;$('thumb').hidden=true;$('clearImg').hidden=true;$('file').value='';$('dropTxt').textContent="Или перетащи сюда скриншот поста"});
+const dz=$('drop');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('on')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('on'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('on');setImg(e.dataTransfer.files[0])});
+
+const LANG={auto:"the SAME language the post is written in (if mixed, use the dominant one)",ru:"Russian (живой разговорный русский)",en:"English (casual, natural, like a native)",he:"Hebrew (עברית מדוברת, עממית, כמו ישראלי אמיתי)"};
+const HEAT={soft:"gentle, warm, light humour — safe for any boss to read",mid:"lively, clearly funny, a bit cheeky but friendly",hot:"bold, punchy, sharp wit and playful sarcasm — but never insulting the author, never offensive"};
+const LEN={short:"1–2 sentences each",mid:"2–4 sentences each"};
+
+function prompt(text){
+return `You write comments for LinkedIn posts. Read the post below (and the screenshot if attached), figure out what it is really about, and write 3 different comment replies ON ITS TOPIC.
+
+Voice: a real, witty human in the comments — lively, down-to-earth, folksy (по-простому / עממי), with humour that comes from the post's actual content (a specific detail, situation or relatable pain), not generic jokes.
+Language: write every reply in ${LANG[st.lang]}.
+Humour level: ${HEAT[st.heat]}.
+Length: ${LEN[st.len]}.
+
+Rules:
+- No "Great post!", "Thanks for sharing", "Insightful", "Congrats on this journey" clichés, no corporate buzzwords unless you're making fun of them.
+- No hashtags. At most one emoji per reply, and only if it adds something.
+- Laugh WITH the author, not at them. If the post is about something sad (layoffs, illness, loss), be warm and supportive with only the gentlest light touch.
+- Each reply must still make sense as a reaction to this post — add a point, a relatable experience or a question so it starts a conversation.
+- Sound natural in that language: idioms and slang native speakers actually use, not a translation.
+
+The 3 replies, in this order:
+1. "kind" — warm, friendly joke
+2. "irony" — ironic or self-ironic
+3. "smart" — a real point on the topic, wrapped in humour
+
+Return ONLY JSON, no other text:
+{"topic":"one short line on what the post is about, in the reply language","replies":[{"style":"kind","text":"..."},{"style":"irony","text":"..."},{"style":"smart","text":"..."}]}
+
+POST:
+"""
+${text||"(see screenshot)"}
+"""`;
+}
+
+const NAMES={kind:"Добрая шутка",irony:"Ирония",smart:"По делу + юмор"};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const isRtl=s=>/[֐-׿]/.test(s);
+let last=[];
+
+function render(d){
+  last=(d.replies||[]).filter(r=>r&&r.text);
+  const top=d.topic?`<div class="topic" dir="auto"><b>О чём пост:</b> ${esc(d.topic)}</div>`:'';
+  out.innerHTML=top+last.map((r,i)=>`<div class="reply" dir="${isRtl(r.text)?'rtl':'ltr'}">
+    <div class="k" dir="ltr">${esc(NAMES[r.style]||r.style||'Вариант')}</div>
+    <p>${esc(r.text)}</p>
+    <div class="acts" dir="ltr"><button class="ghost" type="button" data-copy="${i}">Копировать</button></div></div>`).join('')||'<div class="empty">Пусто — попробуй ещё раз.</div>';
+}
+out.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  try{await navigator.clipboard.writeText(last[+b.dataset.copy].text);b.textContent="Скопировано ✓"}
+  catch(err){b.textContent="Выдели текст и скопируй вручную"}
+  setTimeout(()=>b.textContent="Копировать",1800);
+});
+
+go.addEventListener('click',async()=>{
+  if(busy||!sample)return;
+  const text=$('post').value.trim();
+  if(!text&&!img){status.textContent="Сначала вставь текст поста.";return}
+  busy=true;go.disabled=true;status.textContent="Читаю пост и придумываю шутки…";
+  out.innerHTML='<div class="empty">Секунду, разминаю чувство юмора…</div>';
+  try{
+    const o={modelTier:"default",cache:false};
+    if(img&&canImg)o.images=[img];
+    const d=await sample.json(prompt(text),o);
+    render(d||{});status.textContent="Готово. Не понравилось — жми ещё раз, будут новые.";
+    go.textContent="Ещё варианты";
+  }catch(err){
+    const m=err&&err.code==="rate_limited"?"Слишком много запросов — подожди минутку.":err&&err.code==="not_granted"?"Доступ к Claude не разрешён для этой страницы.":"Не получилось: "+(err&&err.message||"ошибка");
+    out.innerHTML=`<div class="empty err">${esc(m)}</div>`;status.textContent="";
+  }finally{busy=false;go.disabled=false}
+});
+}
+</script>
+</body>
+</html>
