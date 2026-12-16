@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6efe2; --ink:#1f2a44; --teal:#2f8f83; --coral:#e8604c;
+    --mustard:#e9b440; --plum:#7a4e9c; --navy:#2b4c7e; --cream:#fffaf0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1200px;height:1500px;background:var(--paper);font-family:Rubik,sans-serif;color:var(--ink);overflow:hidden;position:relative}
+  /* header */
+  header{position:absolute;top:34px;left:40px;right:40px;text-align:center}
+  .kicker{font:700 15px Rubik;letter-spacing:.28em;text-transform:uppercase;color:var(--coral)}
+  h1{font:900 64px/1 Unbounded;letter-spacing:-.01em;margin-top:10px}
+  h1 .a{color:var(--navy)} h1 .b{color:var(--teal)} h1 .c{color:var(--coral)}
+  .sub{font:500 18px Rubik;margin-top:12px;opacity:.8}
+  /* board */
+  .board{position:absolute;top:190px;left:30px;width:1140px;height:880px;background:var(--cream);border:4px solid var(--ink);border-radius:26px;padding:14px;
+    display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);gap:8px;box-shadow:10px 10px 0 var(--ink)}
+  .cell{border:3px solid var(--ink);border-radius:14px;padding:9px 10px;position:relative;display:flex;flex-direction:column;background:#fff}
+  .cell .n{position:absolute;top:7px;right:9px;font:800 13px Unbounded;opacity:.45}
+  .cell .t{font:700 11px Rubik;letter-spacing:.12em;text-transform:uppercase}
+  .cell h3{font:800 15px/1.12 Rubik;margin:5px 0 4px}
+  .cell p{font:400 13px/1.27 Rubik}
+  .bonus{background:#d9efe9}.bonus .t{color:var(--teal)}
+  .trap{background:#fbdcd5}.trap .t{color:var(--coral)}
+  .obst{background:#fbecc4}.obst .t{color:#a87700}
+  .secret{background:var(--plum);color:#fff}.secret .t{color:#f3d9ff}
+  .chance{background:var(--navy);color:#fff;align-items:center;justify-content:center;text-align:center}
+  .chance h3{font:900 20px Unbounded}
+  .start{background:var(--ink);color:#fff}.start .t{color:var(--mustard)}
+  .finish{background:var(--mustard)}
+  .center{grid-column:2/7;grid-row:2/5;display:grid;grid-template-columns:1.05fr 1fr;gap:16px;padding:10px}
+  /* character card */
+  .hero{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px 18px;position:relative;transform:rotate(-1.5deg);box-shadow:6px 6px 0 var(--teal)}
+  .hero .lbl{font:700 12px Rubik;letter-spacing:.2em;color:var(--coral)}
+  .hero h2{font:900 40px Unbounded;margin:6px 0 4px}
+  .hero .cls{font:500 15px/1.35 Rubik;opacity:.8;margin-bottom:14px}
+  .hero ul{list-style:none}
+  .hero li{font:400 15.5px/1.35 Rubik;padding:6px 0 6px 26px;position:relative}
+  .hero li::before{content:"✦";position:absolute;left:4px;color:var(--teal);font-size:15px}
+  .hero li.weak::before{content:"✖";color:var(--coral)}
+  .hero .stat{display:flex;gap:8px;margin-top:18px}
+  .hero .stat span{flex:1;text-align:center;border:2px solid var(--ink);border-radius:10px;padding:5px 2px;font:700 11.5px/1.2 Rubik}
+  .hero .stat b{display:block;font:900 17px Unbounded}
+  .right{display:flex;flex-direction:column;gap:12px}
+  .pieces{display:flex;justify-content:space-around;align-items:flex-end;height:150px}
+  .piece{text-align:center;font:700 12px Rubik}
+  .piece svg{display:block;margin:0 auto 4px}
+  .dice{display:flex;gap:18px;align-items:center;justify-content:center}
+  .die{width:78px;height:78px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--ink);position:relative}
+  .die i{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+  .die.word{background:var(--mustard);display:flex;align-items:center;justify-content:center;font:900 24px Unbounded;transform:rotate(8deg)}
+  .rule{font:500 13px/1.3 Rubik;text-align:center;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:9px 10px}
+  /* cards */
+  .cards{position:absolute;top:1098px;left:30px;right:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{border:3px solid var(--ink);border-radius:16px;padding:14px 14px 12px;height:214px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink);background:#fff}
+  .card:nth-child(1){transform:rotate(-2deg)} .card:nth-child(2){transform:rotate(1.5deg)}
+  .card:nth-child(3){transform:rotate(-1deg)} .card:nth-child(4){transform:rotate(2deg)}
+  .card .head{font:900 15px Unbounded;padding:6px 8px;border-radius:9px;color:#fff;text-align:center;margin-bottom:10px}
+  .card p{font:400 14.5px/1.32 Rubik;flex:1}
+  .card .eff{font:800 13.5px Rubik;border-top:2px dashed var(--ink);padding-top:7px}
+  .c1 .head{background:var(--navy)} .c2 .head{background:var(--ink)} .c3 .head{background:var(--teal)} .c4 .head{background:var(--coral)}
+  /* win */
+  .win{position:absolute;left:30px;right:30px;top:1348px;height:120px;background:var(--ink);color:#fff;border-radius:20px;padding:14px 26px;display:flex;gap:22px;align-items:center}
+  .win .trophy{font:900 19px/1.1 Unbounded;color:var(--mustard);width:170px;flex:none}
+  .win ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .win li{font:400 14px/1.3 Rubik}
+  .win li b{display:block;font:800 22px Unbounded;color:var(--mustard)}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Настольная игра · 1 игрок · от 0 до ∞ ячеек</div>
+  <h1><span class="a">Кодекс,</span> <span class="b">Колаб</span> <span class="c">и Крючок</span></h1>
+  <div class="sub">Жизнь Ирены на трёх языках: иврит, русский и Python</div>
+</header>
+
+<main class="board">
+  <!-- top row 1..7 -->
+  <div class="cell start" style="grid-area:1/1"><span class="n">1</span><span class="t">Старт</span><h3>Новый ноутбук в Colab</h3><p>Каждая партия начинается с чистого листа. Ну почти.</p></div>
+  <div class="cell bonus" style="grid-area:1/2"><span class="n">2</span><span class="t">Бонус</span><h3>Три языка</h3><p>Иврит, русский или Python — выбери, на каком ходить.</p></div>
+  <div class="cell bonus" style="grid-area:1/3"><span class="n">3</span><span class="t">Бонус</span><h3>«Created using Colab»</h3><p>Сделай коммит. Ещё один. +1 за каждый из 14 подряд.</p></div>
+  <div class="cell trap" style="grid-area:1/4"><span class="n">4</span><span class="t">Ловушка</span><h3>Ячейка упала</h3><p>RuntimeError посреди ночи. Пропусти ход.</p></div>
+  <div class="cell obst" style="grid-area:1/5"><span class="n">5</span><span class="t">Препятствие</span><h3>Решение суда</h3><p>Найди главную правовую позицию. Кидай кубик, пока не найдёшь.</p></div>
+  <div class="cell chance" style="grid-area:1/6"><span class="n">6</span><h3>ШАНС</h3><p>возьми карту</p></div>
+  <div class="cell bonus" style="grid-area:1/7"><span class="n">7</span><span class="t">Бонус</span><h3>Вязаный лектор</h3><p>Амигуруми объясняет сложную тему. +1 подписчик.</p></div>
+  <!-- right col 8..10 -->
+  <div class="cell trap" style="grid-area:2/7"><span class="n">8</span><span class="t">Ловушка</span><h3>Опечатка в ссылке</h3><p>Не тот номер статьи. Назад на 2 и вычитай заново.</p></div>
+  <div class="cell obst" style="grid-area:3/7"><span class="n">9</span><span class="t">Препятствие</span><h3>Охота на скидку</h3><p>Нашла на 3 ₪ дешевле. Ушло 2 часа. Счёт 0:0.</p></div>
+  <div class="cell secret" style="grid-area:4/7"><span class="n">10</span><span class="t">Секретный уровень</span><h3>«Ая и Серж»</h3><p>Портал в твою сказку о горе и пути. Здесь не спешат.</p></div>
+  <!-- bottom row 11..17 (right to left) -->
+  <div class="cell bonus" style="grid-area:5/7"><span class="n">11</span><span class="t">Бонус</span><h3>Gini выше 0,6</h3><p>Кредитный скоринг заработал. Прыжок на 3 вперёд.</p></div>
+  <div class="cell trap" style="grid-area:5/6"><span class="n">12</span><span class="t">Ловушка</span><h3>NaN в доходах</h3><p>Заполни пропуски медианой. А сама пропусти ход.</p></div>
+  <div class="cell obst" style="grid-area:5/5"><span class="n">13</span><span class="t">Препятствие</span><h3>Сложный разговор</h3><p>Сначала скрипт и ответы на возражения. Потом ход.</p></div>
+  <div class="cell bonus" style="grid-area:5/4"><span class="n">14</span><span class="t">Бонус</span><h3>Plan → Build</h3><p>Lovable собрал приложение. Ты собрала нервы.</p></div>
+  <div class="cell chance" style="grid-area:5/3;background:var(--ink)"><span class="n">15</span><h3>ПОВЕСТКА</h3><p>возьми карту</p></div>
+  <div class="cell bonus" style="grid-area:5/2"><span class="n">16</span><span class="t">Бонус</span><h3>Attention</h3><p>Объяснила механизм внимания на иврите. Внимание +2.</p></div>
+  <div class="cell trap" style="grid-area:5/1"><span class="n">17</span><span class="t">Ловушка</span><h3>Ещё один скилл</h3><p>Вместо задачи — навык для задачи. Стой 1 ход.</p></div>
+  <!-- left col 18..20 (bottom to top) -->
+  <div class="cell obst" style="grid-area:4/1"><span class="n">18</span><span class="t">Препятствие</span><h3>Договор на квартиру</h3><p>Найди 3 красных флага, иначе назад на 4.</p></div>
+  <div class="cell secret" style="grid-area:3/1"><span class="n">19</span><span class="t">Секретный уровень</span><h3>Ветка claude/…</h3><p>Тайный ход: перенесись на любую клетку.</p></div>
+  <div class="cell finish" style="grid-area:2/1"><span class="n">20</span><span class="t">Финиш?</span><h3>Run all</h3><p>Все ячейки зелёные с первого раза. Сюда пока никто не дошёл.</p></div>
+
+  <div class="center">
+    <div class="hero">
+      <div class="lbl">ГЛАВНЫЙ ПЕРСОНАЖ</div>
+      <h2>Ирена</h2>
+      <div class="cls">Класс: многоязычный аналитик<br>(договоры + нейросети + сказки)</div>
+      <ul>
+        <li>Читает решения суда на иврите и не моргает</li>
+        <li>Объясняет нейросети через ирисы и строгого тренера</li>
+        <li>Превращает 40 страниц договора в чек-лист</li>
+        <li class="weak">Слабость: любую задачу хочется сначала автоматизировать</li>
+      </ul>
+      <div class="stat"><span><b>14</b>коммитов «Colab»</span><span><b>3</b>языка</span><span><b>1</b>своя сказка</span></div>
+    </div>
+    <div class="right">
+      <div class="pieces">
+        <div class="piece">
+          <svg width="78" height="112" viewBox="0 0 78 112"><ellipse cx="39" cy="104" rx="30" ry="7" fill="#1f2a44"/><path d="M20 102 L28 62 H50 L58 102Z" fill="#e8604c" stroke="#1f2a44" stroke-width="3"/><circle cx="39" cy="40" r="24" fill="#e8604c" stroke="#1f2a44" stroke-width="3"/><path d="M19 32 Q39 46 59 32 M17 44 Q39 58 61 44 M24 22 Q39 36 54 22" fill="none" stroke="#1f2a44" stroke-width="2.2"/><line x1="58" y1="6" x2="44" y2="34" stroke="#e9b440" stroke-width="5" stroke-linecap="round"/><path d="M58 6 q5 -2 3 4" fill="none" stroke="#e9b440" stroke-width="4" stroke-linecap="round"/></svg>
+          Клубок-Ирена
+        </div>
+        <div class="piece">
+          <svg width="78" height="100" viewBox="0 0 78 100"><ellipse cx="39" cy="92" rx="30" ry="7" fill="#1f2a44"/><path d="M22 90 L30 56 H48 L56 90Z" fill="#2b4c7e" stroke="#1f2a44" stroke-width="3"/><rect x="14" y="20" width="50" height="24" rx="6" fill="#2b4c7e" stroke="#1f2a44" stroke-width="3" transform="rotate(-18 39 32)"/><rect x="35" y="34" width="8" height="24" fill="#1f2a44" transform="rotate(-18 39 46)"/></svg>
+          Молоток
+        </div>
+        <div class="piece">
+          <svg width="78" height="96" viewBox="0 0 78 96"><ellipse cx="39" cy="88" rx="30" ry="7" fill="#1f2a44"/><path d="M22 86 L30 54 H48 L56 86Z" fill="#2f8f83" stroke="#1f2a44" stroke-width="3"/><rect x="12" y="10" width="54" height="40" rx="6" fill="#fff" stroke="#1f2a44" stroke-width="3"/><text x="39" y="37" font-family="Unbounded" font-weight="900" font-size="15" text-anchor="middle" fill="#2f8f83">[ ▶ ]</text></svg>
+          Ячейка
+        </div>
+      </div>
+      <div class="dice">
+        <div class="die"><i style="top:12px;left:12px"></i><i style="top:12px;right:12px"></i><i style="top:29px;left:29px"></i><i style="bottom:12px;left:12px"></i><i style="bottom:12px;right:12px"></i></div>
+        <div class="die word">PY</div>
+      </div>
+      <div class="rule">Бросай оба кубика. Выпало «PY» — ходишь только через Colab. Выпало «ИВ» — читаешь справа налево.</div>
+    </div>
+  </div>
+</main>
+
+<section class="cards">
+  <div class="card c1"><div class="head">ШАНС</div><p>Claude открыл новую ветку с весёлым названием. Мёрж прошёл без конфликтов!</p><div class="eff">→ Ходи ещё раз</div></div>
+  <div class="card c2"><div class="head">ПОВЕСТКА</div><p>«Сторона Б вправе по своему усмотрению…» Перепиши так, чтобы у текста появились зубы.</p><div class="eff">→ +1 к твёрдости формулировок</div></div>
+  <div class="card c3"><div class="head">БОНУС</div><p>Маршрут отпуска расписан по дням: бюджет, кафе, список вещей. Осталось поехать.</p><div class="eff">→ +2 к спокойствию</div></div>
+  <div class="card c4"><div class="head">ЛОВУШКА</div><p>CUDA out of memory. Уменьши batch_size. Самооценку не уменьшай.</p><div class="eff">→ Рестарт среды, пропусти ход</div></div>
+</section>
+
+<section class="win">
+  <div class="trophy">🏆 Условия победы</div>
+  <ol>
+    <li><b>1</b>Нажать «Run all», и ни одна ячейка не покраснела.</li>
+    <li><b>2</b>Подписать договор и понимать в нём каждый пункт.</li>
+    <li><b>3</b>Ая и Серж дошли до конца пути. И ты тоже.</li>
+  </ol>
+</section>
+</body>
+</html>
